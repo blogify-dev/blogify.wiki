@@ -35,7 +35,8 @@ val personPropMap = personObject.cachedPropMap() // Method #2
 To generate a DTO from that `PropMap`, two methods are available : 
 
 * `Resource::sanitize()`, which returns a `Map<String, Any?>` of all properties obtained from handles that implement `PropertyHandle.Valid`
-* `Resource::slice(selectedPropertyNames: Set<String>)`, which returns a `Map<String, Any?>` of all properties obtained from the handles with names specified in `selectedPropertyNames`
+* `Resource::slice(selectedPropertyNames: Set<String>)`, which returns a `Map<String, Any?>` of all properties obtained from the handles with names specified in `selectedPropertyNames` which implement `Valid`
+  * **Note** - if a requested property is marked as `AccessDenied` or is not found, its name will be included in the `_accessDenied` or `_notFound` respectively.
 
 ## CRUD operations with resources
 
